@@ -3622,11 +3622,11 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 @keyframes ciderKineticPunchIn {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.65), calc(var(--ky, 0px) + 34px), -10px) rotateZ(var(--krot, 0deg)) scale(0.90);
+    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.18), calc(var(--ky, 0px) + 28px), 210px) rotateZ(var(--krot, 0deg)) scale(1.22);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), 60px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.035 * var(--cinematic-bass, 0)));
+    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), 40px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.03 * var(--cinematic-bass, 0)));
   }
 }
 
@@ -3709,7 +3709,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   z-index: 10;
   filter: none;
   animation: ciderKineticPunchIn var(--kinetic-in-dur, 760ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), 60px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.035 * var(--cinematic-bass, 0)));
+  transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), 40px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.03 * var(--cinematic-bass, 0)));
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 calc(22px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow, var(--cursor-glow)), 0 0 calc(44px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow-alt, var(--tok-method));
 }
 
@@ -3737,7 +3737,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   opacity: 0.62;
   z-index: 8;
   filter: blur(calc(1.1px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.92), calc(var(--ky, 0px) - 44px), -55px) rotateZ(calc(var(--krot, 0deg) * 0.9)) scale(0.78);
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.90), calc(var(--ky, 0px) - 44px), -65px) rotateZ(calc(var(--krot, 0deg) * 0.9)) scale(0.78);
 }
 
 .cider-kinetic-word[data-depth="2"] {
@@ -3745,7 +3745,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   z-index: 6;
   will-change: auto;
   filter: blur(calc(2.3px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.84), calc(var(--ky, 0px) - 84px), -145px) rotateZ(calc(var(--krot, 0deg) * 0.8)) scale(0.61);
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.82), calc(var(--ky, 0px) - 84px), -165px) rotateZ(calc(var(--krot, 0deg) * 0.8)) scale(0.61);
 }
 
 .cider-kinetic-word[data-depth="3"] {
@@ -3753,7 +3753,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   z-index: 4;
   will-change: auto;
   filter: blur(calc(3.8px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.76), calc(var(--ky, 0px) - 120px), -235px) rotateZ(calc(var(--krot, 0deg) * 0.7)) scale(0.48);
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.74), calc(var(--ky, 0px) - 120px), -265px) rotateZ(calc(var(--krot, 0deg) * 0.7)) scale(0.48);
 }
 
 .cider-kinetic-word[data-depth="4"] {
@@ -3761,7 +3761,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   z-index: 2;
   will-change: auto;
   filter: blur(calc(5.5px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.70), calc(var(--ky, 0px) - 152px), -320px) rotateZ(calc(var(--krot, 0deg) * 0.6)) scale(0.38);
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.68), calc(var(--ky, 0px) - 152px), -360px) rotateZ(calc(var(--krot, 0deg) * 0.6)) scale(0.38);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="snappy"] .cider-kinetic-word[data-depth="4"] {
