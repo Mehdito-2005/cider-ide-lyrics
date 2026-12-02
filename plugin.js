@@ -2899,17 +2899,20 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 
 #cider-ide-visualizer-root[data-backdrop="custom"].has-custom-bg .cider-ide-custom-bg,
 #cider-ide-visualizer-root[data-backdrop="artwork"].has-artwork-bg .cider-ide-custom-bg,
-#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop) .cider-ide-custom-bg {
+#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop) .cider-ide-custom-bg,
+#cider-ide-visualizer-root.is-immersive-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop) .cider-ide-custom-bg {
   display: block;
 }
 
-#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact) #cider-ide-wave-canvas {
+#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact) #cider-ide-wave-canvas,
+#cider-ide-visualizer-root.is-immersive-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact) #cider-ide-wave-canvas {
   display: none !important;
 }
 
 #cider-ide-visualizer-root[data-backdrop="artwork"].has-artwork-bg:not(.is-solid-backdrop):not(.is-compact) .cider-ide-custom-bg::after,
 #cider-ide-visualizer-root[data-backdrop="custom"].has-custom-bg:not(.is-solid-backdrop):not(.is-compact) .cider-ide-custom-bg::after,
-#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact) .cider-ide-custom-bg::after {
+#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact) .cider-ide-custom-bg::after,
+#cider-ide-visualizer-root.is-immersive-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact) .cider-ide-custom-bg::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2922,26 +2925,28 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 
 @keyframes ciderKenBurns {
   0% {
-    transform: translate3d(calc(var(--kinetic-bg-x, 0px) - 1.2%), -0.8%, 0) scale(1.04);
+    transform: scale(1.03);
   }
   100% {
-    transform: translate3d(calc(var(--kinetic-bg-x, 0px) + 1.2%), 0.8%, 0) scale(1.13);
+    transform: scale(1.08);
   }
 }
 
 #cider-ide-visualizer-root[data-ken-burns="true"]:not(.is-compact):not(.is-solid-backdrop):not(.is-low-spec)[data-backdrop="artwork"].has-artwork-bg .cider-ide-custom-bg-img,
 #cider-ide-visualizer-root[data-ken-burns="true"]:not(.is-compact):not(.is-solid-backdrop):not(.is-low-spec)[data-backdrop="custom"].has-custom-bg .cider-ide-custom-bg-img,
-#cider-ide-visualizer-root[data-ken-burns="true"]:not(.is-compact):not(.is-solid-backdrop):not(.is-low-spec).is-kinetic-mode.has-artwork-bg .cider-ide-custom-bg-img {
-  animation: ciderKenBurns 28s ease-in-out infinite alternate;
+#cider-ide-visualizer-root[data-ken-burns="true"]:not(.is-compact):not(.is-solid-backdrop):not(.is-low-spec).is-kinetic-mode.has-artwork-bg .cider-ide-custom-bg-img,
+#cider-ide-visualizer-root[data-ken-burns="true"]:not(.is-compact):not(.is-solid-backdrop):not(.is-low-spec).is-immersive-mode.has-artwork-bg .cider-ide-custom-bg-img {
+  animation: ciderKenBurns 34s ease-in-out infinite alternate;
 }
 
 #cider-ide-visualizer-root.is-playback-paused .cider-ide-custom-bg-img {
   animation-play-state: paused !important;
 }
 
-#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact):not([data-ken-burns="true"]) .cider-ide-custom-bg-img {
-  transform: translate3d(var(--kinetic-bg-x, 0px), 0px, 0px) scale(1.10) !important;
-  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease !important;
+#cider-ide-visualizer-root.is-kinetic-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact):not([data-ken-burns="true"]) .cider-ide-custom-bg-img,
+#cider-ide-visualizer-root.is-immersive-mode.has-artwork-bg:not([data-backdrop="custom"]):not(.is-solid-backdrop):not(.is-compact):not([data-ken-burns="true"]) .cider-ide-custom-bg-img {
+  transform: scale(1.04) !important;
+  transition: opacity 0.4s ease !important;
 }
 
 .cider-ide-custom-bg-img,
@@ -3472,25 +3477,55 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 
 #cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) #cider-ide-cover-showcase {
   display: flex;
-  left: 50%;
-  top: 28px;
-  transform: translateX(-50%);
-  width: min(560px, 86vw);
-  max-height: 280px;
-  gap: 8px;
+  left: auto;
+  right: 24px;
+  top: auto;
+  bottom: 24px;
+  transform: none;
+  flex-direction: row;
+  align-items: center;
+  text-align: left;
+  width: 290px;
+  max-height: 92px;
+  padding: 10px 12px;
+  gap: 12px;
+  border-radius: 16px;
+  background: rgba(10, 8, 22, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.58);
   animation: none;
 }
 
 #cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-cover-art-frame {
-  width: 150px;
-  height: 150px;
-  margin: 0 auto;
-  border-radius: 18px;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 12px;
+}
+
+#cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-cover-showcase-meta {
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+#cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-cover-showcase-title {
+  font-size: 13px;
+  -webkit-line-clamp: 1;
+}
+
+#cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-cover-showcase-artist {
+  font-size: 11px;
+}
+
+#cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-cover-showcase-album,
+#cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-cover-controls {
+  display: none !important;
 }
 
 #cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-ide-stage {
   padding-left: 0 !important;
-  top: 276px;
+  top: 0;
 }
 
 #cider-ide-visualizer-root.is-immersive-mode:not(.is-compact) .cider-ide-plane {
@@ -3561,38 +3596,37 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="chill"] {
-  --kinetic-in-dur: 760ms;
-  --kinetic-glide-dur: 920ms;
-  --kinetic-cam-dur: 1100ms;
-  --kinetic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kinetic-in-dur: 1150ms;
+  --kinetic-glide-dur: 1450ms;
+  --kinetic-cam-dur: 1650ms;
+  --kinetic-tok-dur: 480ms;
+  --kinetic-ease: cubic-bezier(0.22, 0.85, 0.32, 1);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="normal"] {
-  --kinetic-in-dur: 540ms;
-  --kinetic-glide-dur: 680ms;
-  --kinetic-cam-dur: 820ms;
-  --kinetic-ease: cubic-bezier(0.19, 1, 0.22, 1);
+  --kinetic-in-dur: 760ms;
+  --kinetic-glide-dur: 980ms;
+  --kinetic-cam-dur: 1150ms;
+  --kinetic-tok-dur: 320ms;
+  --kinetic-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="snappy"] {
-  --kinetic-in-dur: 380ms;
-  --kinetic-glide-dur: 480ms;
-  --kinetic-cam-dur: 580ms;
-  --kinetic-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --kinetic-in-dur: 460ms;
+  --kinetic-glide-dur: 600ms;
+  --kinetic-cam-dur: 720ms;
+  --kinetic-tok-dur: 200ms;
+  --kinetic-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
 }
 
 @keyframes ciderKineticPunchIn {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.78), calc(var(--ky, 0px) + 26px), 40px) rotateZ(var(--krot, 0deg)) scale(0.94);
-  }
-  65% {
-    opacity: 1;
-    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px), 108px) rotateZ(var(--krot, 0deg)) scale(1.025);
+    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.65), calc(var(--ky, 0px) + 34px), -10px) rotateZ(var(--krot, 0deg)) scale(0.90);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 3px * var(--cinematic-bass, 0)), 96px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.055 * var(--cinematic-bass, 0)));
+    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), 60px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.035 * var(--cinematic-bass, 0)));
   }
 }
 
@@ -3602,7 +3636,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   height: 100%;
   transform-style: preserve-3d;
   transform: translate3d(var(--kinetic-cam-x, 0px), 0px, 0px) rotateY(var(--kinetic-cam-yaw, 0deg));
-  transition: transform var(--kinetic-cam-dur, 820ms) var(--kinetic-ease, cubic-bezier(0.19, 1, 0.22, 1));
+  transition: transform var(--kinetic-cam-dur, 1150ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .cider-kinetic-word {
@@ -3621,12 +3655,12 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   overflow-wrap: break-word;
   line-height: 1.12;
   font-family: "Inter", "SF Pro Display", "Segoe UI", system-ui, sans-serif;
-  font-size: clamp(2.0rem, 4.4vw, 4.1rem);
+  font-size: clamp(2.1rem, 4.5vw, 4.2rem);
   font-weight: 800;
   letter-spacing: -0.035em;
   color: #ffffff;
   will-change: transform, opacity;
-  transition: transform var(--kinetic-glide-dur, 680ms) var(--kinetic-ease, cubic-bezier(0.19, 1, 0.22, 1)), opacity var(--kinetic-glide-dur, 680ms) ease, filter var(--kinetic-glide-dur, 680ms) ease;
+  transition: transform var(--kinetic-glide-dur, 980ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)), opacity var(--kinetic-glide-dur, 980ms) cubic-bezier(0.25, 0.8, 0.35, 1), filter var(--kinetic-glide-dur, 980ms) ease;
 }
 
 #cider-ide-visualizer-root[data-kinetic-mode="line"] .cider-kinetic-word {
@@ -3636,17 +3670,19 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 
 .cider-kinetic-tok {
   display: inline-block;
-  transition: color 0.18s ease, transform 0.2s ease, text-shadow 0.22s ease;
+  transition: color var(--kinetic-tok-dur, 320ms) ease, opacity var(--kinetic-tok-dur, 320ms) ease, transform var(--kinetic-tok-dur, 320ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)), text-shadow var(--kinetic-tok-dur, 320ms) ease;
 }
 
 .cider-kinetic-word[data-depth="0"] .cider-kinetic-tok.is-sung {
   color: rgba(255, 255, 255, 0.92);
+  opacity: 0.94;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5);
 }
 
 .cider-kinetic-word[data-depth="0"] .cider-kinetic-tok.is-active {
   color: #ffffff;
-  transform: translateY(-1px) scale(1.045);
+  opacity: 1;
+  transform: translateY(-1.5px) scale(1.035);
   text-shadow:
     0 4px 22px rgba(0, 0, 0, 0.55),
     0 0 calc(20px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow, var(--cursor-glow)),
@@ -3654,7 +3690,8 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 
 .cider-kinetic-word[data-depth="0"] .cider-kinetic-tok.is-upcoming {
-  color: rgba(255, 255, 255, 0.54);
+  color: rgba(255, 255, 255, 0.58);
+  opacity: 0.62;
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
 }
 
@@ -3671,8 +3708,8 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   opacity: 1;
   z-index: 10;
   filter: none;
-  animation: ciderKineticPunchIn var(--kinetic-in-dur, 540ms) var(--kinetic-ease, cubic-bezier(0.19, 1, 0.22, 1)) both;
-  transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 3px * var(--cinematic-bass, 0)), 96px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.055 * var(--cinematic-bass, 0)));
+  animation: ciderKineticPunchIn var(--kinetic-in-dur, 760ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
+  transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), 60px) rotateZ(var(--krot, 0deg)) scale(calc(1.0 + 0.035 * var(--cinematic-bass, 0)));
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55), 0 0 calc(22px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow, var(--cursor-glow)), 0 0 calc(44px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow-alt, var(--tok-method));
 }
 
@@ -3697,34 +3734,34 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 
 .cider-kinetic-word[data-depth="1"] {
-  opacity: 0.42;
+  opacity: 0.62;
   z-index: 8;
-  filter: blur(calc(1.8px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.04), calc(var(--ky, 0px) - 20px), -70px) rotateZ(calc(var(--krot, 0deg) * 1.1)) scale(0.86);
+  filter: blur(calc(1.1px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.92), calc(var(--ky, 0px) - 44px), -55px) rotateZ(calc(var(--krot, 0deg) * 0.9)) scale(0.78);
 }
 
 .cider-kinetic-word[data-depth="2"] {
-  opacity: 0.22;
+  opacity: 0.36;
   z-index: 6;
   will-change: auto;
-  filter: blur(calc(3.6px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.08), calc(var(--ky, 0px) - 42px), -160px) rotateZ(calc(var(--krot, 0deg) * 1.2)) scale(0.74);
+  filter: blur(calc(2.3px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.84), calc(var(--ky, 0px) - 84px), -145px) rotateZ(calc(var(--krot, 0deg) * 0.8)) scale(0.61);
 }
 
 .cider-kinetic-word[data-depth="3"] {
-  opacity: 0.10;
+  opacity: 0.16;
   z-index: 4;
   will-change: auto;
-  filter: blur(calc(5.6px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.12), calc(var(--ky, 0px) - 62px), -250px) rotateZ(calc(var(--krot, 0deg) * 1.3)) scale(0.63);
+  filter: blur(calc(3.8px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.76), calc(var(--ky, 0px) - 120px), -235px) rotateZ(calc(var(--krot, 0deg) * 0.7)) scale(0.48);
 }
 
 .cider-kinetic-word[data-depth="4"] {
   opacity: 0;
   z-index: 2;
   will-change: auto;
-  filter: blur(calc(8px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.15), calc(var(--ky, 0px) - 80px), -340px) rotateZ(calc(var(--krot, 0deg) * 1.4)) scale(0.54);
+  filter: blur(calc(5.5px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.70), calc(var(--ky, 0px) - 152px), -320px) rotateZ(calc(var(--krot, 0deg) * 0.6)) scale(0.38);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="snappy"] .cider-kinetic-word[data-depth="4"] {
@@ -6561,7 +6598,6 @@ const stageMethods = {
       if (this.root) {
         this.root.style.removeProperty("--kinetic-cam-x");
         this.root.style.removeProperty("--kinetic-cam-yaw");
-        this.root.style.removeProperty("--kinetic-bg-x");
       }
       return;
     }
@@ -6597,7 +6633,7 @@ const stageMethods = {
       return;
     }
 
-    const minHoldMs = kineticSpeed === "chill" ? 240 : (kineticSpeed === "snappy" ? 0 : 140);
+    const minHoldMs = kineticSpeed === "chill" ? 320 : (kineticSpeed === "snappy" ? 60 : 160);
     const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
     const isLineChange = activeL !== this._lastKineticLineIdx;
     const isTimeJump = Math.abs((Number(timeSec) || 0) - (this._lastKineticTimeSec ?? (Number(timeSec) || 0))) >= 0.35;
@@ -6614,13 +6650,13 @@ const stageMethods = {
 
     const seq = this._kineticWordSeq;
     const side = seq % 2 === 1 ? -1 : 1;
-    const lenFactor = Math.max(0.18, 1 - Math.max(0, chunk.text.length - 8) / 28);
-    const maxVw = kineticMode === "line" ? 1.8 : 7.2;
-    const rawVw = (2.4 + ((seq * 3) % 3) * 1.1) * lenFactor;
-    const rightTrim = side > 0 ? 0.82 : 1.0;
+    const lenFactor = Math.max(0.24, 1 - Math.max(0, chunk.text.length - 8) / 30);
+    const maxVw = kineticMode === "line" ? 1.4 : 5.2;
+    const rawVw = (2.6 + ((seq * 2) % 3) * 0.9) * lenFactor;
+    const rightTrim = side > 0 ? 0.88 : 1.0;
     const kx = `${(side * Math.min(maxVw, rawVw) * rightTrim).toFixed(2)}vw`;
-    const ky = `${Math.max(-18, Math.min(12, ((seq * 11) % 26) - 14 - (side > 0 ? 4 : 0)))}px`;
-    const krot = `${(side * (0.45 + (seq % 3) * 0.25)).toFixed(2)}deg`;
+    const ky = `${((seq % 3) - 1) * 5}px`;
+    const krot = `${(side * (0.35 + (seq % 3) * 0.15)).toFixed(2)}deg`;
 
     for (const node of Array.from(this.kineticWordsEl.children)) {
       const nextDepth = (Number(node.getAttribute("data-depth")) || 0) + 1;
@@ -6659,9 +6695,10 @@ const stageMethods = {
 
     if (this.root) {
       const vpW = typeof window !== "undefined" ? (window.innerWidth || 1280) : 1280;
-      this.root.style.setProperty("--kinetic-cam-x", `${(-side * 10).toFixed(1)}px`);
-      this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : side * 2.1).toFixed(2)}deg`);
-      this.root.style.setProperty("--kinetic-bg-x", `${(-side * 14).toFixed(1)}px`);
+      const camShift = kineticSpeed === "chill" ? 3.0 : 5.0;
+      const camYaw = kineticSpeed === "chill" ? 0.65 : 1.1;
+      this.root.style.setProperty("--kinetic-cam-x", `${(-side * camShift).toFixed(1)}px`);
+      this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : side * camYaw).toFixed(2)}deg`);
     }
   },
 
@@ -6847,18 +6884,18 @@ const stageMethods = {
     if (!this.root || !this.customBgEl) return;
     const mode = normalizeBackdropMode(this.settings.backdropMode);
     const stageLayout = normalizeStageLayout(this.settings.stageLayout);
-    const kineticNeedsArt = stageLayout === "kinetic" && !isSolidBackdrop(mode) && mode !== "custom";
+    const stageNeedsArt = (stageLayout === "kinetic" || stageLayout === "immersive") && !isSolidBackdrop(mode) && mode !== "custom";
     const dockArt = this._dockRefs?.art?.getAttribute("src") || "";
     const showcaseArt = this._showcaseRefs?.art?.getAttribute("src") || "";
     const artUrl = this.lastArtworkTrackUrl || showcaseArt || dockArt || "";
     const hasArt = Boolean(artUrl && !artUrl.startsWith("data:image/svg+xml"));
-    this.root.classList.toggle("has-artwork-bg", (mode === "artwork" || kineticNeedsArt) && hasArt);
+    this.root.classList.toggle("has-artwork-bg", (mode === "artwork" || stageNeedsArt) && hasArt);
 
-    if (mode === "artwork" || kineticNeedsArt) {
+    if (mode === "artwork" || stageNeedsArt) {
       this.root.classList.toggle("has-custom-bg", hasArt);
       const artOp = Math.max(0.20, Math.min(1, Number(this.settings.artworkBgOpacity) || 0.82));
-      const artBlur = kineticNeedsArt && mode !== "artwork"
-        ? Math.max(4, Math.min(48, Number(this.settings.artworkBgBlur) || 8))
+      const artBlur = stageNeedsArt && mode !== "artwork"
+        ? Math.max(0, Math.min(48, Number(this.settings.artworkBgBlur) || 0))
         : Math.max(0, Math.min(48, Number(this.settings.artworkBgBlur) || 0));
       if (this.customBgVideo) {
         try { this.customBgVideo.pause(); } catch {}
@@ -6870,8 +6907,8 @@ const stageMethods = {
         this.customBgImg.style.opacity = String(artOp);
         const brightCss = this.settings.adaptiveScrim !== false ? " brightness(var(--art-img-brightness, 1))" : "";
         this.customBgImg.style.filter = artBlur > 0 ? `blur(${artBlur}px)${brightCss}` : (brightCss ? brightCss.trim() : "none");
-        this.customBgImg.style.transform = kineticNeedsArt && mode !== "artwork"
-          ? "translate3d(var(--kinetic-bg-x, 0px), 0px, 0px) scale(1.10)"
+        this.customBgImg.style.transform = stageNeedsArt && mode !== "artwork"
+          ? "scale(1.04)"
           : (artBlur > 0 ? "scale(1.08)" : "none");
       } else if (this.customBgImg) {
         this.customBgImg.style.display = "none";
@@ -7055,8 +7092,9 @@ const stageMethods = {
     if (!ctx) return;
 
     const backdrop = this.settings.backdropMode;
-    const kineticArtworkActive =
-      normalizeStageLayout(this.settings.stageLayout) === "kinetic" &&
+    const activeStageLayout = normalizeStageLayout(this.settings.stageLayout);
+    const stageArtworkActive =
+      (activeStageLayout === "kinetic" || activeStageLayout === "immersive") &&
       this.root?.classList.contains("has-artwork-bg") &&
       !isSolidBackdrop(backdrop) &&
       backdrop !== "custom";
@@ -7065,7 +7103,7 @@ const stageMethods = {
     const bass = this.audioState.bassPulse;
     this.updateCinematicVignette(bass, dt);
 
-    if (kineticArtworkActive || isSolidBackdrop(backdrop) || backdrop === "simple" || backdrop === "custom") {
+    if (stageArtworkActive || isSolidBackdrop(backdrop) || backdrop === "simple" || backdrop === "custom") {
       ctx.clearRect(0, 0, w, h);
       return;
     }
@@ -9282,7 +9320,6 @@ const controlsMethods = {
     if (next !== "kinetic" && this.root) {
       this.root.style.removeProperty("--kinetic-cam-x");
       this.root.style.removeProperty("--kinetic-cam-yaw");
-      this.root.style.removeProperty("--kinetic-bg-x");
     }
     this.saveVisualSettings();
     this.applyVisualSettings();

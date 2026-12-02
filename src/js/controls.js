@@ -1882,7 +1882,6 @@ export const controlsMethods = {
     if (next !== "kinetic" && this.root) {
       this.root.style.removeProperty("--kinetic-cam-x");
       this.root.style.removeProperty("--kinetic-cam-yaw");
-      this.root.style.removeProperty("--kinetic-bg-x");
     }
     this.saveVisualSettings();
     this.applyVisualSettings();

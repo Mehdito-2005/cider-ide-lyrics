@@ -471,7 +471,6 @@ export const stageMethods = {
       if (this.root) {
         this.root.style.removeProperty("--kinetic-cam-x");
         this.root.style.removeProperty("--kinetic-cam-yaw");
-        this.root.style.removeProperty("--kinetic-bg-x");
       }
       return;
     }
@@ -507,7 +506,7 @@ export const stageMethods = {
       return;
     }
 
-    const minHoldMs = kineticSpeed === "chill" ? 240 : (kineticSpeed === "snappy" ? 0 : 140);
+    const minHoldMs = kineticSpeed === "chill" ? 320 : (kineticSpeed === "snappy" ? 60 : 160);
     const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
     const isLineChange = activeL !== this._lastKineticLineIdx;
     const isTimeJump = Math.abs((Number(timeSec) || 0) - (this._lastKineticTimeSec ?? (Number(timeSec) || 0))) >= 0.35;
@@ -524,13 +523,13 @@ export const stageMethods = {
 
     const seq = this._kineticWordSeq;
     const side = seq % 2 === 1 ? -1 : 1;
-    const lenFactor = Math.max(0.18, 1 - Math.max(0, chunk.text.length - 8) / 28);
-    const maxVw = kineticMode === "line" ? 1.8 : 7.2;
-    const rawVw = (2.4 + ((seq * 3) % 3) * 1.1) * lenFactor;
-    const rightTrim = side > 0 ? 0.82 : 1.0;
+    const lenFactor = Math.max(0.24, 1 - Math.max(0, chunk.text.length - 8) / 30);
+    const maxVw = kineticMode === "line" ? 1.4 : 5.2;
+    const rawVw = (2.6 + ((seq * 2) % 3) * 0.9) * lenFactor;
+    const rightTrim = side > 0 ? 0.88 : 1.0;
     const kx = `${(side * Math.min(maxVw, rawVw) * rightTrim).toFixed(2)}vw`;
-    const ky = `${Math.max(-18, Math.min(12, ((seq * 11) % 26) - 14 - (side > 0 ? 4 : 0)))}px`;
-    const krot = `${(side * (0.45 + (seq % 3) * 0.25)).toFixed(2)}deg`;
+    const ky = `${((seq % 3) - 1) * 5}px`;
+    const krot = `${(side * (0.35 + (seq % 3) * 0.15)).toFixed(2)}deg`;
 
     for (const node of Array.from(this.kineticWordsEl.children)) {
       const nextDepth = (Number(node.getAttribute("data-depth")) || 0) + 1;
@@ -569,9 +568,10 @@ export const stageMethods = {
 
     if (this.root) {
       const vpW = typeof window !== "undefined" ? (window.innerWidth || 1280) : 1280;
-      this.root.style.setProperty("--kinetic-cam-x", `${(-side * 10).toFixed(1)}px`);
-      this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : side * 2.1).toFixed(2)}deg`);
-      this.root.style.setProperty("--kinetic-bg-x", `${(-side * 14).toFixed(1)}px`);
+      const camShift = kineticSpeed === "chill" ? 3.0 : 5.0;
+      const camYaw = kineticSpeed === "chill" ? 0.65 : 1.1;
+      this.root.style.setProperty("--kinetic-cam-x", `${(-side * camShift).toFixed(1)}px`);
+      this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : side * camYaw).toFixed(2)}deg`);
     }
   },
 
@@ -757,18 +757,18 @@ export const stageMethods = {
     if (!this.root || !this.customBgEl) return;
     const mode = normalizeBackdropMode(this.settings.backdropMode);
     const stageLayout = normalizeStageLayout(this.settings.stageLayout);
-    const kineticNeedsArt = stageLayout === "kinetic" && !isSolidBackdrop(mode) && mode !== "custom";
+    const stageNeedsArt = (stageLayout === "kinetic" || stageLayout === "immersive") && !isSolidBackdrop(mode) && mode !== "custom";
     const dockArt = this._dockRefs?.art?.getAttribute("src") || "";
     const showcaseArt = this._showcaseRefs?.art?.getAttribute("src") || "";
     const artUrl = this.lastArtworkTrackUrl || showcaseArt || dockArt || "";
     const hasArt = Boolean(artUrl && !artUrl.startsWith("data:image/svg+xml"));
-    this.root.classList.toggle("has-artwork-bg", (mode === "artwork" || kineticNeedsArt) && hasArt);
+    this.root.classList.toggle("has-artwork-bg", (mode === "artwork" || stageNeedsArt) && hasArt);
 
-    if (mode === "artwork" || kineticNeedsArt) {
+    if (mode === "artwork" || stageNeedsArt) {
       this.root.classList.toggle("has-custom-bg", hasArt);
       const artOp = Math.max(0.20, Math.min(1, Number(this.settings.artworkBgOpacity) || 0.82));
-      const artBlur = kineticNeedsArt && mode !== "artwork"
-        ? Math.max(4, Math.min(48, Number(this.settings.artworkBgBlur) || 8))
+      const artBlur = stageNeedsArt && mode !== "artwork"
+        ? Math.max(0, Math.min(48, Number(this.settings.artworkBgBlur) || 0))
         : Math.max(0, Math.min(48, Number(this.settings.artworkBgBlur) || 0));
       if (this.customBgVideo) {
         try { this.customBgVideo.pause(); } catch {}
@@ -780,8 +780,8 @@ export const stageMethods = {
         this.customBgImg.style.opacity = String(artOp);
         const brightCss = this.settings.adaptiveScrim !== false ? " brightness(var(--art-img-brightness, 1))" : "";
         this.customBgImg.style.filter = artBlur > 0 ? `blur(${artBlur}px)${brightCss}` : (brightCss ? brightCss.trim() : "none");
-        this.customBgImg.style.transform = kineticNeedsArt && mode !== "artwork"
-          ? "translate3d(var(--kinetic-bg-x, 0px), 0px, 0px) scale(1.10)"
+        this.customBgImg.style.transform = stageNeedsArt && mode !== "artwork"
+          ? "scale(1.04)"
           : (artBlur > 0 ? "scale(1.08)" : "none");
       } else if (this.customBgImg) {
         this.customBgImg.style.display = "none";
@@ -965,8 +965,9 @@ export const stageMethods = {
     if (!ctx) return;
 
     const backdrop = this.settings.backdropMode;
-    const kineticArtworkActive =
-      normalizeStageLayout(this.settings.stageLayout) === "kinetic" &&
+    const activeStageLayout = normalizeStageLayout(this.settings.stageLayout);
+    const stageArtworkActive =
+      (activeStageLayout === "kinetic" || activeStageLayout === "immersive") &&
       this.root?.classList.contains("has-artwork-bg") &&
       !isSolidBackdrop(backdrop) &&
       backdrop !== "custom";
@@ -975,7 +976,7 @@ export const stageMethods = {
     const bass = this.audioState.bassPulse;
     this.updateCinematicVignette(bass, dt);
 
-    if (kineticArtworkActive || isSolidBackdrop(backdrop) || backdrop === "simple" || backdrop === "custom") {
+    if (stageArtworkActive || isSolidBackdrop(backdrop) || backdrop === "simple" || backdrop === "custom") {
       ctx.clearRect(0, 0, w, h);
       return;
     }
