@@ -1,0 +1,1046 @@
+#cider-ide-settings-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 9998;
+  background: rgba(4, 2, 8, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: auto;
+  transition: opacity 0.25s ease;
+}
+
+#cider-ide-settings-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  width: min(92%, 460px);
+  max-height: min(88vh, 620px);
+  box-sizing: border-box;
+  background: rgba(14, 8, 24, 0.96);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(255, 79, 168, 0.25);
+  color: #fff;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  user-select: none;
+}
+
+.cider-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px 12px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.cider-settings-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 8, 22, 0.72);
+  flex-shrink: 0;
+}
+
+.cider-settings-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cider-settings-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 30px 7px 11px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  outline: none;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.cider-settings-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.cider-settings-search-input:focus {
+  border-color: var(--tok-keyword);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cider-settings-search-clear {
+  position: absolute;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.cider-settings-search-clear.is-visible {
+  display: inline-flex;
+}
+
+.cider-settings-cat-pills {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.cider-settings-cat-pill {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cider-settings-cat-pill:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cider-settings-cat-pill.is-active {
+  background: linear-gradient(135deg, rgba(255, 153, 34, 0.35), rgba(255, 79, 168, 0.35));
+  border-color: var(--tok-keyword);
+  color: #fff;
+}
+
+.cider-settings-empty-msg {
+  display: none;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+}
+
+.cider-settings-empty-msg.is-visible {
+  display: block;
+}
+
+.cider-settings-title-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cider-settings-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #f8f4ff;
+}
+
+.cider-settings-close-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.8);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cider-settings-close-btn:hover {
+  background: rgba(255, 79, 168, 0.35);
+  color: #fff;
+}
+
+.cider-settings-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.cider-settings-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.cider-settings-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+}
+
+.cider-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cider-settings-section.is-filtered-out {
+  display: none !important;
+}
+
+.cider-settings-section-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--tok-keyword);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  cursor: pointer;
+  padding: 4px 2px;
+  border-radius: 6px;
+  user-select: none;
+}
+
+.cider-settings-section-title:hover {
+  color: #fff;
+}
+
+.cider-settings-section-title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cider-settings-section-chevron {
+  display: inline-block;
+  font-size: 10px;
+  transition: transform 0.18s ease;
+  opacity: 0.8;
+}
+
+.cider-settings-section.is-collapsed .cider-settings-section-chevron {
+  transform: rotate(-90deg);
+}
+
+.cider-settings-section-summary {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.2px;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cider-settings-section-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cider-settings-section.is-collapsed .cider-settings-section-body {
+  display: none;
+}
+
+.cider-settings-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  transition: background 0.15s ease, border-color 0.15s ease, max-height 0.22s ease, opacity 0.18s ease, padding 0.18s ease, margin 0.18s ease;
+}
+
+.cider-settings-row.is-filtered-out {
+  display: none !important;
+}
+
+.cider-settings-row.is-collapsed {
+  max-height: 0 !important;
+  opacity: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: -6px !important;
+  border-color: transparent !important;
+}
+
+.cider-settings-row:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.cider-settings-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cider-settings-label-row label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cider-settings-badge {
+  font-family: var(--ide-font-stack);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tok-method);
+  background: rgba(255, 79, 168, 0.12);
+  border: 1px solid rgba(255, 79, 168, 0.25);
+  padding: 1px 7px;
+  border-radius: 6px;
+  min-width: 42px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cider-settings-toggle-btn {
+  font-family: var(--ide-font-stack);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.75);
+  transition: all 0.16s ease;
+}
+
+.cider-settings-toggle-btn.is-on {
+  background: linear-gradient(135deg, rgba(255, 153, 34, 0.5) 0%, rgba(255, 79, 168, 0.5) 100%);
+  border-color: rgba(255, 235, 195, 0.85);
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(255, 153, 34, 0.4);
+}
+
+.cider-settings-toggle-btn:hover {
+  filter: brightness(1.15);
+}
+
+.cider-settings-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  outline: none;
+  cursor: pointer;
+  transition: height 0.15s ease;
+}
+
+.cider-settings-slider:hover {
+  height: 7px;
+}
+
+.cider-settings-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--tok-keyword);
+  box-shadow: 0 0 10px var(--tok-keyword), 0 0 4px var(--tok-method);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.cider-settings-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.cider-settings-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--tok-keyword);
+  box-shadow: 0 0 10px var(--tok-keyword);
+  cursor: pointer;
+}
+
+.cider-settings-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 18px 14px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cider-settings-btn {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.cider-settings-reset-btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cider-settings-reset-btn:hover {
+  background: rgba(248, 113, 113, 0.22);
+  border-color: rgba(248, 113, 113, 0.52);
+  color: #fff;
+}
+
+.cider-settings-done-btn {
+  background: linear-gradient(135deg, var(--tok-keyword) 0%, var(--tok-method) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(255, 79, 168, 0.35);
+}
+
+.cider-settings-done-btn:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.cider-settings-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 3px 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  flex-wrap: wrap;
+}
+
+.cider-group-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.65);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  outline: none;
+}
+
+.cider-group-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cider-group-btn.is-active {
+  background: linear-gradient(135deg, var(--tok-keyword) 0%, var(--tok-method) 100%);
+  color: #ffffff !important;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(255, 79, 168, 0.4);
+}
+
+.cider-custom-bg-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.cider-custom-bg-url-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.cider-custom-bg-url-input {
+  flex: 1;
+  min-width: 0;
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 11px;
+  font-family: var(--ide-font-stack, monospace);
+  outline: none;
+}
+
+.cider-custom-bg-url-input:focus {
+  border-color: var(--tok-keyword, #7dcfff);
+}
+
+.cider-custom-bg-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cider-custom-bg-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.cider-custom-bg-btn:hover {
+  background: rgba(255, 79, 168, 0.35);
+  border-color: rgba(255, 120, 190, 0.6);
+}
+
+.cider-keybinds-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 4px;
+}
+
+.cider-keybind-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  font-size: 11.5px;
+}
+
+.cider-keybind-action {
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+}
+
+.cider-keybind-badge {
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--tok-method);
+  font-family: var(--ide-font-stack);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  min-width: 68px;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.cider-keybind-badge:hover {
+  background: rgba(255, 79, 168, 0.28);
+  border-color: var(--tok-keyword);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.cider-keybind-badge.is-recording {
+  background: var(--tok-keyword) !important;
+  color: #0b0813 !important;
+  border-color: #ffffff !important;
+  animation: keybindPulse 0.8s infinite alternate;
+  font-weight: 800;
+}
+
+@keyframes keybindPulse {
+  0%   { box-shadow: 0 0 4px var(--tok-keyword); }
+  100% { box-shadow: 0 0 16px var(--tok-keyword), 0 0 24px rgba(255, 79, 168, 0.6); }
+}
+
+.cider-settings-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cider-settings-preset-btn {
+  background: rgba(114, 229, 255, 0.1);
+  border: 1px solid rgba(114, 229, 255, 0.28);
+  color: rgba(235, 248, 255, 0.92);
+  padding: 5px 11px;
+  font-size: 11px;
+}
+
+.cider-settings-preset-btn:hover {
+  background: rgba(114, 229, 255, 0.24);
+  border-color: var(--tok-keyword);
+  color: #ffffff;
+}
+
+.cider-preset-import-box {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 4, 16, 0.92);
+}
+
+.cider-preset-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 68px;
+  max-height: 140px;
+  resize: vertical;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: #f4eeff;
+  font-family: var(--ide-font-stack, monospace);
+  font-size: 11px;
+  line-height: 1.4;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.cider-preset-textarea:focus {
+  border-color: var(--tok-keyword);
+}
+
+.cider-preset-import-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.cider-settings-toast {
+  position: absolute;
+  left: 50%;
+  bottom: 62px;
+  transform: translateX(-50%) translateY(8px);
+  z-index: 20;
+  max-width: calc(100% - 32px);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 30, 0.96);
+  border: 1px solid rgba(114, 229, 255, 0.45);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cider-settings-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.cider-settings-toast.is-error {
+  border-color: rgba(255, 92, 128, 0.72);
+  color: #ffd5df;
+}
+
+.cider-settings-toast.is-success {
+  border-color: rgba(142, 240, 184, 0.65);
+  color: #dcffec;
+}
+
+.cider-vibe-preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.cider-vibe-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.cider-vibe-btn-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.cider-vibe-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--tok-keyword);
+}
+
+.cider-vibe-btn.is-active {
+  border-color: var(--tok-keyword);
+  background: rgba(255, 79, 168, 0.22);
+  color: #ffffff;
+}
+
+.cider-vibe-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.cider-vibe-meta {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cider-neon-style-glyph {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.cider-neon-style-glyph[data-glyph="steady"] {
+  border: 2px solid var(--neon-glow, #7dcfff);
+}
+
+.cider-neon-style-glyph[data-glyph="breathe"] {
+  background: radial-gradient(circle, #ffffff 0%, var(--neon-glow, #7dcfff) 55%, transparent 100%);
+}
+
+.cider-neon-style-glyph[data-glyph="orbit"] {
+  background: conic-gradient(from 0deg, transparent 55%, var(--neon-glow, #7dcfff), #ffffff);
+  -webkit-mask: radial-gradient(circle, transparent 2.5px, #000 3px);
+  mask: radial-gradient(circle, transparent 2.5px, #000 3px);
+}
+
+.cider-neon-style-glyph[data-glyph="dual-orbit"] {
+  background: conic-gradient(from 0deg, var(--neon-glow, #7dcfff) 0 65deg, transparent 65deg 180deg, var(--neon-glow-alt, #ff4fa8) 180deg 245deg, transparent 245deg 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 2.5px, #000 3px);
+  mask: radial-gradient(circle, transparent 2.5px, #000 3px);
+}
+
+.cider-neon-style-glyph[data-glyph="pulse"] {
+  border: 1.5px solid var(--neon-glow, #7dcfff);
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.cider-neon-style-glyph[data-glyph="sweep"] {
+  border-radius: 3px;
+  height: 6px;
+  background: linear-gradient(90deg, transparent 0%, var(--neon-glow, #7dcfff) 50%, #ffffff 70%, transparent 100%);
+}
+
+.cider-neon-style-glyph[data-glyph="corners"] {
+  border-radius: 2px;
+  background:
+    radial-gradient(circle at 18% 18%, var(--neon-glow, #7dcfff) 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 18%, var(--neon-glow-alt, #ff4fa8) 1.5px, transparent 2px),
+    radial-gradient(circle at 82% 82%, var(--neon-glow, #7dcfff) 1.5px, transparent 2px),
+    radial-gradient(circle at 18% 82%, var(--neon-glow-alt, #ff4fa8) 1.5px, transparent 2px);
+}
+
+.cider-neon-style-glyph[data-glyph="prism"] {
+  background: conic-gradient(#ff4fa8, #fede5d, #38e8ff, #8b5cf6, #ff4fa8);
+}
+
+.cider-neon-color-swatch {
+  width: 14px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.cider-neon-color-swatch[data-swatch="contrast"] {
+  background: linear-gradient(135deg, var(--contrast-glow, #38e8ff) 0%, var(--contrast-glow-alt, #ff4fa8) 100%);
+}
+
+.cider-neon-color-swatch[data-swatch="theme"] {
+  background: linear-gradient(135deg, var(--tok-keyword, #ffb444) 0%, var(--tok-method, #ff6bb5) 100%);
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel {
+  width: 95%;
+  max-height: 92vh;
+  border-radius: 14px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-header {
+  padding: 10px 12px 8px 12px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-title {
+  font-size: 12.5px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-body {
+  padding: 8px 10px;
+  gap: 10px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-row {
+  padding: 6px 8px;
+  gap: 4px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-label-row label {
+  font-size: 11px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-badge {
+  font-size: 10px;
+  padding: 1px 4px;
+  min-width: 36px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-footer {
+  padding: 8px 10px 10px 10px;
+  gap: 8px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-btn {
+  font-size: 10.5px;
+  padding: 5px 10px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-preset-import-box {
+  padding: 8px 10px;
+}
+
+#cider-ide-visualizer-root.is-compact #cider-ide-settings-panel .cider-settings-preset-btn {
+  font-size: 10px;
+  padding: 4px 8px;
+}
+
+@media (max-width: 480px) {
+  #cider-ide-settings-panel {
+    width: 95%;
+    max-height: 92vh;
+    border-radius: 14px;
+  }
+  #cider-ide-settings-panel .cider-settings-header { padding: 10px 12px 8px 12px; }
+  #cider-ide-settings-panel .cider-settings-title { font-size: 12.5px; }
+  #cider-ide-settings-panel .cider-settings-body { padding: 8px 10px; gap: 10px; }
+  #cider-ide-settings-panel .cider-settings-row { padding: 6px 8px; gap: 4px; }
+  #cider-ide-settings-panel .cider-settings-label-row label { font-size: 11px; }
+  #cider-ide-settings-panel .cider-settings-badge { font-size: 10px; padding: 1px 4px; min-width: 36px; }
+  #cider-ide-settings-panel .cider-settings-footer { padding: 8px 10px 10px 10px; gap: 8px; }
+  #cider-ide-settings-panel .cider-settings-btn { font-size: 10.5px; padding: 5px 10px; }
+}
+
+.cider-ide-command-palette-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 9997;
+  background: rgba(4, 3, 12, 0.56);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: none;
+}
+
+.cider-ide-command-palette {
+  position: absolute;
+  top: clamp(32px, 12vh, 110px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100% - 24px));
+  max-height: min(440px, calc(100% - 48px));
+  z-index: 9998;
+  display: none;
+  flex-direction: column;
+  border-radius: 16px;
+  background: rgba(14, 10, 26, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75), 0 0 36px rgba(125, 207, 255, 0.12);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  overflow: hidden;
+  font-family: system-ui, -apple-system, sans-serif;
+  color: #ffffff;
+}
+
+.cider-cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cider-cmd-search {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-family: inherit;
+}
+
+.cider-cmd-search::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.cider-cmd-esc-chip {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.58);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  padding: 2px 6px;
+}
+
+.cider-cmd-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cider-cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.cider-cmd-item:hover,
+.cider-cmd-item.is-selected {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(125, 207, 255, 0.35);
+  color: #ffffff;
+}
+
+.cider-cmd-item-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cider-cmd-cat {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: var(--tok-keyword, #ffb444);
+  background: rgba(255, 255, 255, 0.07);
+  padding: 2px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.cider-cmd-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.cider-cmd-item-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.cider-cmd-active-badge {
+  font-size: 10px;
+  font-weight: 700;
+  color: #2dd4bf;
+  background: rgba(45, 212, 191, 0.14);
+  border: 1px solid rgba(45, 212, 191, 0.32);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+
+.cider-cmd-key {
+  font-family: var(--ide-font-stack, monospace);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+
+.cider-cmd-empty {
+  padding: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.5);
+}
