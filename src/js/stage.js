@@ -523,13 +523,13 @@ export const stageMethods = {
 
     const seq = this._kineticWordSeq;
     const side = seq % 2 === 1 ? -1 : 1;
-    const lenFactor = Math.max(0.24, 1 - Math.max(0, chunk.text.length - 8) / 30);
-    const maxVw = kineticMode === "line" ? 1.4 : 5.2;
-    const rawVw = (2.6 + ((seq * 2) % 3) * 0.9) * lenFactor;
-    const rightTrim = side > 0 ? 0.88 : 1.0;
-    const kx = `${(side * Math.min(maxVw, rawVw) * rightTrim).toFixed(2)}vw`;
+    const lenFactor = Math.max(0.32, 1 - Math.max(0, chunk.text.length - 8) / 28);
+    const maxVw = kineticMode === "line" ? 3.0 : 8.5;
+    const rawVw = (5.2 + ((seq * 2) % 3) * 1.4) * lenFactor;
+    const kx = `${(side * Math.min(maxVw, rawVw)).toFixed(2)}vw`;
     const ky = `${((seq % 3) - 1) * 5}px`;
-    const krot = `${(side * (0.35 + (seq % 3) * 0.15)).toFixed(2)}deg`;
+    const krot = `${(side * (0.6 + (seq % 3) * 0.25)).toFixed(2)}deg`;
+    const kyaw = `${(-side * (8.5 + (seq % 3) * 2.0) * (kineticMode === "line" ? 0.55 : 1.0)).toFixed(2)}deg`;
 
     for (const node of Array.from(this.kineticWordsEl.children)) {
       const nextDepth = (Number(node.getAttribute("data-depth")) || 0) + 1;
@@ -548,6 +548,7 @@ export const stageMethods = {
     p.style.setProperty("--kx", kx);
     p.style.setProperty("--ky", ky);
     p.style.setProperty("--krot", krot);
+    p.style.setProperty("--kyaw", kyaw);
 
     const tokEls = [];
     chunk.words.forEach((w, idx) => {
@@ -568,10 +569,10 @@ export const stageMethods = {
 
     if (this.root) {
       const vpW = typeof window !== "undefined" ? (window.innerWidth || 1280) : 1280;
-      const camShift = kineticSpeed === "chill" ? 3.0 : 5.0;
-      const camYaw = kineticSpeed === "chill" ? 0.65 : 1.1;
+      const camShift = kineticSpeed === "chill" ? 6.0 : 10.0;
+      const camYaw = kineticSpeed === "chill" ? 1.4 : 2.0;
       this.root.style.setProperty("--kinetic-cam-x", `${(-side * camShift).toFixed(1)}px`);
-      this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : side * camYaw).toFixed(2)}deg`);
+      this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : -side * camYaw).toFixed(2)}deg`);
     }
   },
 
