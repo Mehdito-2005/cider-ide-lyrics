@@ -1603,7 +1603,7 @@ $TestHtml = @'
         // Version, glow contrast/theme modes, kinetic phrase chunking, command palette, cyclers & performance
         plugin.enabled = true;
         plugin.mountStage(lyricContainer);
-        assert("PluginVersionIs1_1_0", plugin.version === "1.1.0" && pluginContext.version === "1.1.0", "Plugin version must be 1.1.0");
+        assert("PluginVersionIs1_1_1", plugin.version === "1.1.1" && pluginContext.version === "1.1.1", "Plugin version must be 1.1.1");
 
         // Legacy "album" glow color mode and "word" kinetic mode migrate cleanly; deprecated controls removed
         plugin.openSettingsPanel();

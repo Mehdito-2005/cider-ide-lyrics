@@ -8,7 +8,7 @@ export default definePluginContext({
   name: "Cider 3D IDE Lyric Visualizer",
   identifier: "sh.cider.ide-lyric-visualizer",
   description: "Transforms Cider's lyric visualizer into a 3D tilted IDE code stage with audio-reactive gravity waves and dynamic album-art syntax themes.",
-  version: "1.1.0",
+  version: "1.1.1",
   author: "Mehdito-2005",
   repo: "https://github.com/Mehdito-2005/cider-ide-lyrics",
   setup(context) {
