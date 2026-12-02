@@ -3597,37 +3597,44 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="chill"] {
-  --kinetic-in-dur: 1150ms;
-  --kinetic-glide-dur: 1450ms;
-  --kinetic-cam-dur: 1650ms;
-  --kinetic-tok-dur: 480ms;
-  --kinetic-ease: cubic-bezier(0.22, 0.85, 0.32, 1);
+  --kinetic-in-dur: 1450ms;
+  --kinetic-glide-dur: 1900ms;
+  --kinetic-cam-dur: 2200ms;
+  --kinetic-tok-dur: 560ms;
+  --kinetic-ease: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --kinetic-glide-ease: cubic-bezier(0.24, 0.72, 0.24, 1);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="normal"] {
-  --kinetic-in-dur: 760ms;
-  --kinetic-glide-dur: 980ms;
-  --kinetic-cam-dur: 1150ms;
-  --kinetic-tok-dur: 320ms;
-  --kinetic-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --kinetic-in-dur: 1050ms;
+  --kinetic-glide-dur: 1380ms;
+  --kinetic-cam-dur: 1650ms;
+  --kinetic-tok-dur: 420ms;
+  --kinetic-ease: cubic-bezier(0.16, 0.84, 0.28, 1);
+  --kinetic-glide-ease: cubic-bezier(0.24, 0.72, 0.24, 1);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="snappy"] {
-  --kinetic-in-dur: 460ms;
-  --kinetic-glide-dur: 600ms;
-  --kinetic-cam-dur: 720ms;
-  --kinetic-tok-dur: 200ms;
-  --kinetic-ease: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --kinetic-in-dur: 680ms;
+  --kinetic-glide-dur: 880ms;
+  --kinetic-cam-dur: 1050ms;
+  --kinetic-tok-dur: 260ms;
+  --kinetic-ease: cubic-bezier(0.18, 0.86, 0.3, 1);
+  --kinetic-glide-ease: cubic-bezier(0.22, 0.78, 0.28, 1);
 }
 
 @keyframes ciderKineticPunchIn {
   0% {
     opacity: 0;
-    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.55), calc(var(--ky, 0px) - 7vh), -300px) rotateX(22deg) rotateY(calc(var(--kyaw, 0deg) * 1.25)) rotateZ(var(--krot, 0deg)) scale(0.65);
+    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.45), calc(var(--ky, 0px) - 9vh), -360px) rotateX(20deg) rotateY(calc(var(--kyaw, 0deg) * 1.25)) rotateZ(calc(var(--krot, 0deg) * 0.6)) scale(0.64);
+  }
+  62% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 0.94), calc(var(--ky, 0px) - 1.2vh), -110px) rotateX(11.5deg) rotateY(calc(var(--kyaw, 0deg) * 1.03)) rotateZ(var(--krot, 0deg)) scale(1.02);
   }
   100% {
     opacity: 1;
-    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), -90px) rotateX(12deg) rotateY(var(--kyaw, 0deg)) rotateZ(var(--krot, 0deg)) scale(calc(1.06 + 0.03 * var(--cinematic-bass, 0)));
+    transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), -80px) rotateX(10deg) rotateY(var(--kyaw, 0deg)) rotateZ(var(--krot, 0deg)) scale(calc(1.05 + 0.03 * var(--cinematic-bass, 0)));
   }
 }
 
@@ -3636,8 +3643,8 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transform: translate3d(var(--kinetic-cam-x, 0px), 0px, 0px) rotateY(var(--kinetic-cam-yaw, 0deg));
-  transition: transform var(--kinetic-cam-dur, 1150ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  transform: translate3d(var(--kinetic-cam-x, 0px), var(--kinetic-cam-y, 0px), 0px) rotateY(var(--kinetic-cam-yaw, 0deg)) rotateZ(var(--kinetic-cam-roll, 0deg));
+  transition: transform var(--kinetic-cam-dur, 1650ms) var(--kinetic-glide-ease, cubic-bezier(0.24, 0.72, 0.24, 1));
 }
 
 .cider-kinetic-word {
@@ -3662,7 +3669,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   letter-spacing: -0.035em;
   color: #ffffff;
   will-change: transform, opacity;
-  transition: transform var(--kinetic-glide-dur, 980ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)), opacity var(--kinetic-glide-dur, 980ms) cubic-bezier(0.25, 0.8, 0.35, 1), filter var(--kinetic-glide-dur, 980ms) ease;
+  transition: transform var(--kinetic-glide-dur, 1380ms) var(--kinetic-glide-ease, cubic-bezier(0.24, 0.72, 0.24, 1)), opacity calc(var(--kinetic-glide-dur, 1380ms) * 1.08) cubic-bezier(0.22, 0.61, 0.36, 1), filter var(--kinetic-glide-dur, 1380ms) ease-out;
 }
 
 #cider-ide-visualizer-root[data-kinetic-mode="line"] .cider-kinetic-word {
@@ -3672,19 +3679,20 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 
 .cider-kinetic-tok {
   display: inline-block;
-  transition: color var(--kinetic-tok-dur, 320ms) ease, opacity var(--kinetic-tok-dur, 320ms) ease, transform var(--kinetic-tok-dur, 320ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)), text-shadow var(--kinetic-tok-dur, 320ms) ease;
+  transition: color var(--kinetic-tok-dur, 420ms) ease, opacity var(--kinetic-tok-dur, 420ms) ease, transform var(--kinetic-tok-dur, 420ms) var(--kinetic-ease, cubic-bezier(0.16, 0.84, 0.28, 1)), text-shadow var(--kinetic-tok-dur, 420ms) ease;
 }
 
 .cider-kinetic-word[data-depth="0"] .cider-kinetic-tok.is-sung {
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.93);
   opacity: 0.94;
+  transform: translateY(-0.5px) scale(1);
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.5);
 }
 
 .cider-kinetic-word[data-depth="0"] .cider-kinetic-tok.is-active {
   color: #ffffff;
   opacity: 1;
-  transform: translateY(-1.5px) scale(1.035);
+  transform: translateY(-2.5px) scale(1.045);
   text-shadow:
     0 4px 22px rgba(0, 0, 0, 0.55),
     0 0 calc(20px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow, var(--cursor-glow)),
@@ -3692,8 +3700,9 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 
 .cider-kinetic-word[data-depth="0"] .cider-kinetic-tok.is-upcoming {
-  color: rgba(255, 255, 255, 0.58);
-  opacity: 0.62;
+  color: rgba(255, 255, 255, 0.56);
+  opacity: 0.58;
+  transform: translateY(1.5px) scale(0.985);
   text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
 }
 
@@ -3710,8 +3719,8 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
   opacity: 1;
   z-index: 10;
   filter: none;
-  animation: ciderKineticPunchIn var(--kinetic-in-dur, 760ms) var(--kinetic-ease, cubic-bezier(0.22, 1, 0.36, 1)) both;
-  transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), -90px) rotateX(12deg) rotateY(var(--kyaw, 0deg)) rotateZ(var(--krot, 0deg)) scale(calc(1.06 + 0.03 * var(--cinematic-bass, 0)));
+  animation: ciderKineticPunchIn var(--kinetic-in-dur, 1050ms) var(--kinetic-ease, cubic-bezier(0.16, 0.84, 0.28, 1)) both;
+  transform: translate(-50%, -50%) translate3d(var(--kx, 0vw), calc(var(--ky, 0px) - 2px * var(--cinematic-bass, 0)), -80px) rotateX(10deg) rotateY(var(--kyaw, 0deg)) rotateZ(var(--krot, 0deg)) scale(calc(1.05 + 0.03 * var(--cinematic-bass, 0)));
   text-shadow: 0 6px 26px rgba(0, 0, 0, 0.6), 0 0 calc(22px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow, var(--cursor-glow)), 0 0 calc(44px * var(--ide-glow-mult, 1) * (1 + var(--song-energy, 0) * 0.35)) var(--neon-glow-alt, var(--tok-method));
 }
 
@@ -3736,36 +3745,36 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 
 .cider-kinetic-word[data-depth="1"] {
-  opacity: 0.72;
+  opacity: 0.74;
   z-index: 8;
-  filter: blur(calc(0.6px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.32), calc(var(--ky, 0px) + 13vh), 45px) rotateX(5deg) rotateY(calc(var(--kyaw, 0deg) * 1.15)) rotateZ(calc(var(--krot, 0deg) * 1.1)) scale(1.08);
+  filter: blur(calc(0.5px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.28), calc(var(--ky, 0px) + 12.5vh), 55px) rotateX(3deg) rotateY(calc(var(--kyaw, 0deg) * 1.12)) rotateZ(calc(var(--krot, 0deg) * 1.1)) scale(1.09);
   text-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
 }
 
 .cider-kinetic-word[data-depth="2"] {
-  opacity: 0.44;
+  opacity: 0.46;
   z-index: 6;
   will-change: auto;
-  filter: blur(calc(1.5px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.72), calc(var(--ky, 0px) + 26vh), 170px) rotateX(-4deg) rotateY(calc(var(--kyaw, 0deg) * 1.3)) rotateZ(calc(var(--krot, 0deg) * 1.25)) scale(1.12);
+  filter: blur(calc(1.4px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 1.66), calc(var(--ky, 0px) + 25.5vh), 180px) rotateX(-5deg) rotateY(calc(var(--kyaw, 0deg) * 1.28)) rotateZ(calc(var(--krot, 0deg) * 1.25)) scale(1.14);
   text-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
 }
 
 .cider-kinetic-word[data-depth="3"] {
-  opacity: 0.16;
+  opacity: 0.18;
   z-index: 4;
   will-change: auto;
-  filter: blur(calc(2.8px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 2.15), calc(var(--ky, 0px) + 41vh), 285px) rotateX(-14deg) rotateY(calc(var(--kyaw, 0deg) * 1.45)) rotateZ(calc(var(--krot, 0deg) * 1.4)) scale(1.16);
+  filter: blur(calc(2.6px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 2.08), calc(var(--ky, 0px) + 40vh), 295px) rotateX(-14deg) rotateY(calc(var(--kyaw, 0deg) * 1.42)) rotateZ(calc(var(--krot, 0deg) * 1.4)) scale(1.20);
 }
 
 .cider-kinetic-word[data-depth="4"] {
   opacity: 0;
   z-index: 2;
   will-change: auto;
-  filter: blur(calc(4.4px * var(--ide-dof-mult, 1)));
-  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 2.60), calc(var(--ky, 0px) + 58vh), 390px) rotateX(-22deg) rotateY(calc(var(--kyaw, 0deg) * 1.6)) rotateZ(calc(var(--krot, 0deg) * 1.5)) scale(1.22);
+  filter: blur(calc(4.2px * var(--ide-dof-mult, 1)));
+  transform: translate(-50%, -50%) translate3d(calc(var(--kx, 0vw) * 2.52), calc(var(--ky, 0px) + 56vh), 400px) rotateX(-22deg) rotateY(calc(var(--kyaw, 0deg) * 1.56)) rotateZ(calc(var(--krot, 0deg) * 1.5)) scale(1.26);
 }
 
 #cider-ide-visualizer-root[data-kinetic-speed="snappy"] .cider-kinetic-word[data-depth="4"] {
@@ -3838,7 +3847,7 @@ body.cider-ide-screensaver-active #cider-ide-settings-backdrop,
 }
 `;
 
-const PLUGIN_VERSION = "1.0.0";
+const PLUGIN_VERSION = "1.1.0";
 
 const STORAGE_KEYS = {
   enabled: "cider_ide_lyrics_enabled",
@@ -6601,7 +6610,9 @@ const stageMethods = {
       this._kineticWordHistory = [];
       if (this.root) {
         this.root.style.removeProperty("--kinetic-cam-x");
+        this.root.style.removeProperty("--kinetic-cam-y");
         this.root.style.removeProperty("--kinetic-cam-yaw");
+        this.root.style.removeProperty("--kinetic-cam-roll");
       }
       return;
     }
@@ -6637,7 +6648,7 @@ const stageMethods = {
       return;
     }
 
-    const minHoldMs = kineticSpeed === "chill" ? 320 : (kineticSpeed === "snappy" ? 60 : 160);
+    const minHoldMs = kineticSpeed === "chill" ? 360 : (kineticSpeed === "snappy" ? 70 : 180);
     const nowMs = typeof performance !== "undefined" ? performance.now() : Date.now();
     const isLineChange = activeL !== this._lastKineticLineIdx;
     const isTimeJump = Math.abs((Number(timeSec) || 0) - (this._lastKineticTimeSec ?? (Number(timeSec) || 0))) >= 0.35;
@@ -6700,10 +6711,14 @@ const stageMethods = {
 
     if (this.root) {
       const vpW = typeof window !== "undefined" ? (window.innerWidth || 1280) : 1280;
-      const camShift = kineticSpeed === "chill" ? 6.0 : 10.0;
-      const camYaw = kineticSpeed === "chill" ? 1.4 : 2.0;
+      const camShift = kineticSpeed === "chill" ? 9.0 : 14.0;
+      const camBob = ((seq % 3) - 1) * (kineticSpeed === "chill" ? 3.5 : 5.0);
+      const camYaw = kineticSpeed === "chill" ? 1.8 : 2.6;
+      const camRoll = kineticSpeed === "chill" ? 0.65 : 0.95;
       this.root.style.setProperty("--kinetic-cam-x", `${(-side * camShift).toFixed(1)}px`);
+      this.root.style.setProperty("--kinetic-cam-y", `${camBob.toFixed(1)}px`);
       this.root.style.setProperty("--kinetic-cam-yaw", `${(vpW < 900 ? 0 : -side * camYaw).toFixed(2)}deg`);
+      this.root.style.setProperty("--kinetic-cam-roll", `${(vpW < 900 ? 0 : side * camRoll).toFixed(2)}deg`);
     }
   },
 
@@ -10918,7 +10933,7 @@ const pluginContext = {
   identifier: "sh.cider.ide-lyric-visualizer",
   description: "Synchronized lyrics visualizer styled as code syntax with 3D perspective, background waves, and screensaver mode.",
   version: PLUGIN_VERSION,
-  pluginKitVersion: "1.0.0",
+  pluginKitVersion: "1.1.0",
   author: "Mehdito-2005",
   repo: "https://github.com/Mehdito-2005/cider-ide-lyrics",
   setup() {

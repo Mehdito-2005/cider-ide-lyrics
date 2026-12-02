@@ -1603,7 +1603,7 @@ $TestHtml = @'
         // Version, glow contrast/theme modes, kinetic phrase chunking, command palette, cyclers & performance
         plugin.enabled = true;
         plugin.mountStage(lyricContainer);
-        assert("PluginVersionIs1_0_0", plugin.version === "1.0.0" && pluginContext.version === "1.0.0", "Plugin version must be 1.0.0");
+        assert("PluginVersionIs1_1_0", plugin.version === "1.1.0" && pluginContext.version === "1.1.0", "Plugin version must be 1.1.0");
 
         // Legacy "album" glow color mode and "word" kinetic mode migrate cleanly; deprecated controls removed
         plugin.openSettingsPanel();
@@ -1997,11 +1997,26 @@ window.addEventListener("DOMContentLoaded", () => {
       const loadedLines = codePlane.querySelectorAll(".code-line");
       assert("LyricsLoaded", loadedLines.length > 0, "Lyric lines must render into #code-plane");
 
-      // Toggle settings drawer open & closed
+      // Toggle settings drawer open & closed + gear button non-overlap & keybind recording cleanup
       gearBtn.click();
       assert("SettingsDrawerOpened", drawer.classList.contains("is-open"), "Clicking #gear-btn must open #settings-drawer");
+      document.querySelector('#drawer-keybinds-list .keybind-btn')?.click();
       closeBtn.click();
-      assert("SettingsDrawerClosed", !drawer.classList.contains("is-open"), "Clicking #close-drawer-btn must close #settings-drawer");
+      assert("SettingsDrawerClosed", !drawer.classList.contains("is-open") && recordingActionKey === null, "Closing drawer must close #settings-drawer and clear recordingActionKey");
+
+      for (const stLayout of ["classic", "immersive", "kinetic"]) {
+        setStageLayout(stLayout);
+        const gr = gearBtn.getBoundingClientRect();
+        const cr = document.getElementById("track-card").getBoundingClientRect();
+        const gearOverlapsCard = !(gr.right <= cr.left || gr.left >= cr.right || gr.bottom <= cr.top || gr.top >= cr.bottom);
+        const gearHit = document.elementFromPoint(gr.left + gr.width / 2, gr.top + gr.height / 2);
+        assert(
+          "GearBtnUnobstructed_" + stLayout,
+          !gearOverlapsCard && Boolean(gearHit && (gearHit === gearBtn || gearBtn.contains(gearHit))),
+          "In " + stLayout + " layout, #gear-btn must not overlap #track-card and must pass hit-testing"
+        );
+      }
+      setStageLayout("classic");
 
       // Toggle RTL direction
       const rtlBtn = document.querySelector('#group-dir button[data-dir="rtl"]');
