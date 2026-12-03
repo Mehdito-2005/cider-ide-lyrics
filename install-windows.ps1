@@ -39,7 +39,7 @@ if (Test-Path $PackagesDir) {
     }
 }
 
-$FilesToCopy = @("plugin.js", "plugin.yml", "index.js", "styles.css", "plugin.json", "plugin.config.ts")
+$FilesToCopy = @("plugin.js", "plugin.yml", "index.js", "styles.css", "plugin.json")
 
 if ($Verify) {
     Write-Host "[VERIFY] Checking deployed plugin files and SHA256 parity against $ScriptDir..." -ForegroundColor Cyan

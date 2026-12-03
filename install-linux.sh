@@ -23,7 +23,6 @@ FILES_TO_COPY=(
   "index.js"
   "styles.css"
   "plugin.json"
-  "plugin.config.ts"
 )
 
 # Potential Cider plugin directories across native packages, Flatpak, Snap

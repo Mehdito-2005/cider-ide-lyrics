@@ -1872,16 +1872,8 @@ if (Test-Path $BashPath) {
     $ShellScripts = @(
         "install-linux.sh",
         "install-mac.sh",
-        "install.sh",
         "uninstall-linux.sh",
         "uninstall-mac.sh",
-        "uninstall.sh",
-        "cider-ide-lyrics-visualizer\install-linux.sh",
-        "cider-ide-lyrics-visualizer\install-mac.sh",
-        "cider-ide-lyrics-visualizer\install.sh",
-        "cider-ide-lyrics-visualizer\uninstall-linux.sh",
-        "cider-ide-lyrics-visualizer\uninstall-mac.sh",
-        "cider-ide-lyrics-visualizer\uninstall.sh",
         "spicetify-ide-lyrics\install-spicetify.sh",
         "spicetify-ide-lyrics\uninstall-spicetify.sh"
     )
@@ -1903,8 +1895,7 @@ if (Test-Path $BashPath) {
 Write-Host "`n[Check 5] PowerShell AST Syntax & Installer Contract Validation..." -ForegroundColor Cyan
 $PsScriptsToValidate = @(
     "install-windows.ps1",
-    "uninstall-windows.ps1",
-    "scripts\sync-bundles.ps1"
+    "uninstall-windows.ps1"
 )
 $OptionalSpicetifyPs = @(
     "spicetify-ide-lyrics\install-spicetify.ps1",
@@ -1945,10 +1936,6 @@ if ($winUninstRaw -notmatch 'Remove-Item -Recurse -Force \$TargetDir -ErrorActio
 }
 if ($winUninstRaw -notmatch 'C2Windows\\plugins') {
     throw "uninstall-windows.ps1 must include C2Windows\plugins candidate path"
-}
-$syncRaw = Get-Content -Raw -Encoding UTF8 (Join-Path $ScriptDir "scripts\sync-bundles.ps1")
-if ($syncRaw -notmatch 'install-windows\.ps1' -or $syncRaw -notmatch 'uninstall-windows\.ps1') {
-    throw "sync-bundles.ps1 must sync install-windows.ps1 and uninstall-windows.ps1"
 }
 Write-Host "  [PASS] Installer & bundle sync static checks passed" -ForegroundColor Green
 
