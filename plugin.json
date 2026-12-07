@@ -1,7 +1,7 @@
 {
   "name": "cider-ide-lyrics-visualizer",
   "identifier": "sh.cider.ide-lyric-visualizer",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Synchronized lyrics visualizer styled as code syntax with 3D perspective, background waves, and screensaver mode for Cider.",
   "author": "Mehdito-2005",
   "repo": "https://github.com/Mehdito-2005/cider-ide-lyrics",

@@ -1,4 +1,4 @@
-export const PLUGIN_VERSION = "1.4.0";
+export const PLUGIN_VERSION = "1.4.1";
 
 export const STORAGE_KEYS = {
   enabled: "cider_ide_lyrics_enabled",
