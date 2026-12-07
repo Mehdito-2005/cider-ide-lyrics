@@ -1188,7 +1188,7 @@ const pluginContext = {
   identifier: "sh.cider.ide-lyric-visualizer",
   description: "Synchronized lyrics visualizer styled as code syntax with 3D perspective, background waves, and screensaver mode.",
   version: PLUGIN_VERSION,
-  pluginKitVersion: "1.4.1",
+  pluginKitVersion: "1.4.2",
   author: "Mehdito-2005",
   repo: "https://github.com/Mehdito-2005/cider-ide-lyrics",
   setup() {
